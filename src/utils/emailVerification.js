@@ -1,11 +1,6 @@
-const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
-const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
-
-/** Returns true when all EmailJS credentials are configured for live inbox delivery. */
-export function isRealEmailConfigured() {
-  return Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY);
-}
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_7rw58ab';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_riqe3he';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'sC4ET03uXl2pcGP62';
 
 /** Generates a 6-digit numeric verification code. */
 export function generateOtpCode() {
@@ -13,14 +8,9 @@ export function generateOtpCode() {
 }
 
 /**
- * Sends a 6-digit verification code to the customer's email via EmailJS REST API
- * when configured, or returns demo mode metadata otherwise.
+ * Sends a 6-digit verification code directly to the customer's email via EmailJS REST API.
  */
 export async function sendVerificationEmail({ toEmail, toName, code }) {
-  if (!isRealEmailConfigured()) {
-    return { mode: 'demo', code };
-  }
-
   const expiryTime = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString('en-LK', {
     hour: '2-digit',
     minute: '2-digit',

@@ -12,7 +12,7 @@ import { generateOtpCode, sendVerificationEmail } from '../utils/emailVerificati
 
 /**
  * Shared Email OTP Verification UI for Customer Registration & Checkout.
- * Supports both live EmailJS inbox delivery and demo fallback when EmailJS keys are unset.
+ * Sends a 6-digit OTP directly to the customer's email via EmailJS without exposing it on screen.
  */
 export default function EmailVerificationField({
   email,
@@ -27,7 +27,6 @@ export default function EmailVerificationField({
 }) {
   const [isSending, setIsSending] = useState(false);
   const [isCodeSent, setIsCodeSent] = useState(false);
-  const [deliveryMode, setDeliveryMode] = useState('emailjs'); // 'emailjs' | 'demo'
   const [generatedCode, setGeneratedCode] = useState('');
   const [enteredCode, setEnteredCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -56,22 +55,16 @@ export default function EmailVerificationField({
     const code = generateOtpCode();
 
     try {
-      const result = await sendVerificationEmail({
+      await sendVerificationEmail({
         toEmail: cleanEmail,
         toName: customerName,
         code,
       });
 
       setGeneratedCode(code);
-      setDeliveryMode(result.mode);
       setIsCodeSent(true);
       setEnteredCode('');
-
-      if (result.mode === 'emailjs') {
-        onNotify?.(`තහවුරු කිරීමේ කේතය ${cleanEmail} වෙත යවන ලදී! කරුණාකර Inbox/Spam පරීක්ෂා කරන්න.`, 'info');
-      } else {
-        onNotify?.(`Demo Verification Code (${code}) generated for ${cleanEmail}.`, 'info');
-      }
+      onNotify?.(`තහවුරු කිරීමේ කේතය ${cleanEmail} වෙත යවන ලදී! කරුණාකර Inbox/Spam පරීක්ෂා කරන්න.`, 'info');
     } catch (err) {
       setErrorMsg(`ඊමේල් යැවීමේදී දෝෂයක් ඇති විය: ${err.message}`);
     } finally {
@@ -200,48 +193,15 @@ export default function EmailVerificationField({
               : 'bg-white p-3 rounded-xl border border-slate-200 space-y-2.5 animate-in fade-in duration-200'
           }
         >
-          {deliveryMode === 'emailjs' ? (
-            <div
-              className={
-                isDark
-                  ? 'bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5 text-[11px] text-emerald-300'
-                  : 'bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-800'
-              }
-            >
-              ඔබගේ <strong>{email}</strong> ලිපිනයට අංක 6 ක තහවුරු කිරීමේ කේතයක් යවා ඇත. කරුණාකර Inbox (හෝ Spam) පරීක්ෂා කර කේතය පහතින් ඇතුළත් කරන්න.
-            </div>
-          ) : (
-            <div
-              className={
-                isDark
-                  ? 'bg-amber-950/40 border border-amber-500/40 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2'
-                  : 'bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-[11px]'
-              }
-            >
-              <div className="space-y-0.5">
-                <div className={isDark ? 'text-[11px] text-amber-300 font-semibold' : 'text-[11px] text-amber-900 font-semibold'}>
-                  Email Verification Code (Demo Mode — EmailJS keys pending):
-                </div>
-                <div className={isDark ? 'text-[10px] text-slate-300' : 'text-[10px] text-slate-600'}>
-                  Your code for <strong>{email}</strong>:{' '}
-                  <span className="font-mono font-black text-xs px-1.5 py-0.5 rounded bg-black/15">
-                    {generatedCode}
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEnteredCode(generatedCode)}
-                className={
-                  isDark
-                    ? 'text-[10px] font-bold text-amber-300 bg-amber-500/20 hover:bg-amber-500/30 px-3 py-1.5 rounded-lg border border-amber-500/40 cursor-pointer self-start sm:self-auto'
-                    : 'text-[10px] font-bold text-[#008ecc] hover:underline cursor-pointer shrink-0'
-                }
-              >
-                Auto-Fill ({generatedCode})
-              </button>
-            </div>
-          )}
+          <div
+            className={
+              isDark
+                ? 'bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5 text-[11px] text-emerald-300'
+                : 'bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-800'
+            }
+          >
+            ඔබගේ <strong>{email}</strong> ලිපිනයට අංක 6 ක තහවුරු කිරීමේ කේතයක් යවා ඇත. කරුණාකර Inbox (හෝ Spam) පරීක්ෂා කර කේතය පහතින් ඇතුළත් කරන්න.
+          </div>
 
           <div className="space-y-1.5">
             <label className={isDark ? 'text-[11px] font-semibold text-slate-300 block' : 'text-[11px] font-semibold text-slate-700 block'}>
