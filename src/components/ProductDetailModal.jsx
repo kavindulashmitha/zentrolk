@@ -97,11 +97,23 @@ export default function ProductDetailModal() {
   const [newReviewComment, setNewReviewComment] = useState('');
 
   // Comments & Replies State
-  const [newCommentAuthor, setNewCommentAuthor] = useState('');
   const [newCommentText, setNewCommentText] = useState('');
   const [replyingToId, setReplyingToId] = useState(null);
-  const [replyAuthor, setReplyAuthor] = useState('');
   const [replyText, setReplyText] = useState('');
+
+  const isLoggedInUser =
+    currentUser?.role === 'seller' ||
+    currentUser?.role === 'admin' ||
+    Boolean(currentUser?.isRegistered && currentUser?.name);
+
+  const resolvedAuthorName =
+    currentUser?.role === 'seller'
+      ? (currentUser.brandName || currentUser.name || 'Anonymous Participant')
+      : currentUser?.role === 'admin'
+      ? (currentUser.name || 'Platform Admin')
+      : currentUser?.isRegistered && currentUser?.name
+      ? currentUser.name
+      : 'Anonymous Participant';
 
   const defaultUserName =
     currentUser?.role === 'seller'
@@ -129,8 +141,8 @@ export default function ProductDetailModal() {
       setQuantity(1);
       setIsAddingReview(false);
       setReplyingToId(null);
-      setNewCommentAuthor(defaultUserName);
-      setReplyAuthor(defaultUserName);
+      setNewCommentText('');
+      setReplyText('');
       setNewReviewAuthor(defaultUserName);
     }
   }, [selectedProduct?.id, defaultUserName]);
@@ -216,20 +228,24 @@ export default function ProductDetailModal() {
     notify('ඔබගේ Review එක සාර්ථකව Database වෙත එක් විය! ස්තූතියි.', 'success');
   };
 
+  const getCommentRoleLabel = () => {
+    if (currentUser?.role === 'seller' && currentUser?.supplierId === liveProduct.supplierId) {
+      return 'Brand Seller';
+    }
+    return isLoggedInUser ? 'Customer' : 'Guest';
+  };
+
   const handleSubmitComment = (e) => {
     e.preventDefault();
-    if (!newCommentAuthor.trim() || !newCommentText.trim()) {
-      alert('කරුණාකර ඔබගේ නම සහ Comment එක ඇතුළත් කරන්න.');
+    if (!newCommentText.trim()) {
+      alert('කරුණාකර ඔබගේ Comment එක ඇතුළත් කරන්න.');
       return;
     }
 
-    const isSellerForProduct =
-      currentUser?.role === 'seller' && currentUser?.supplierId === liveProduct.supplierId;
-
     const newComment = {
       id: 'cmt-' + Date.now(),
-      author: newCommentAuthor.trim(),
-      roleLabel: isSellerForProduct ? 'Brand Seller' : 'Customer',
+      author: resolvedAuthorName,
+      roleLabel: getCommentRoleLabel(),
       date: new Date().toLocaleDateString('en-LK', { month: 'short', day: 'numeric' }),
       text: newCommentText.trim(),
       replies: []
@@ -242,18 +258,15 @@ export default function ProductDetailModal() {
 
   const handleSubmitReply = (e, commentId) => {
     e.preventDefault();
-    if (!replyAuthor.trim() || !replyText.trim()) {
-      alert('කරුණාකර ඔබගේ නම සහ Reply පණිවිඩය ඇතුළත් කරන්න.');
+    if (!replyText.trim()) {
+      alert('කරුණාකර ඔබගේ Reply පණිවිඩය ඇතුළත් කරන්න.');
       return;
     }
 
-    const isSellerForProduct =
-      currentUser?.role === 'seller' && currentUser?.supplierId === liveProduct.supplierId;
-
     const newReply = {
       id: 'rep-' + Date.now(),
-      author: replyAuthor.trim(),
-      roleLabel: isSellerForProduct ? 'Brand Seller' : 'Customer',
+      author: resolvedAuthorName,
+      roleLabel: getCommentRoleLabel(),
       date: 'Just now',
       text: replyText.trim()
     };
@@ -571,34 +584,28 @@ export default function ProductDetailModal() {
               onSubmit={handleSubmitComment}
               className="bg-[#f3f9fb] p-4 rounded-2xl border border-sky-200 space-y-3"
             >
-              <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <Plus className="w-3.5 h-3.5 text-[#008ecc]" />
-                <span>Add a Comment or Question (නව අදහසක් එක් කරන්න)</span>
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <Plus className="w-3.5 h-3.5 text-[#008ecc]" />
+                  <span>Add a Comment or Question (නව අදහසක් එක් කරන්න)</span>
+                </div>
+                <span className="text-[11px] text-slate-600 bg-white border border-sky-200 px-2.5 py-0.5 rounded-full">
+                  Posting as: <strong className="text-[#008ecc]">{resolvedAuthorName}</strong>
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name (ඔබගේ නම) *"
-                  value={newCommentAuthor}
-                  onChange={(e) => setNewCommentAuthor(e.target.value)}
-                  className="sm:col-span-1 bg-white text-slate-900 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#008ecc]"
-                />
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <input
                   type="text"
                   required
                   placeholder="Write your comment or question about this item... *"
                   value={newCommentText}
                   onChange={(e) => setNewCommentText(e.target.value)}
-                  className="sm:col-span-2 bg-white text-slate-900 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#008ecc]"
+                  className="flex-1 bg-white text-slate-900 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#008ecc]"
                 />
-              </div>
-
-              <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="bg-[#008ecc] hover:bg-[#0077b0] text-white font-bold text-xs px-5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
+                  className="bg-[#008ecc] hover:bg-[#0077b0] text-white font-bold text-xs px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer active:scale-95 shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Post Comment (Comment කරන්න)</span>
@@ -692,24 +699,19 @@ export default function ProductDetailModal() {
                         onSubmit={(e) => handleSubmitReply(e, cmt.id)}
                         className="ml-4 sm:ml-9 bg-white p-3 rounded-xl border border-sky-200 space-y-2 animate-in fade-in duration-150"
                       >
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                          <input
-                            type="text"
-                            required
-                            placeholder="Your Name *"
-                            value={replyAuthor}
-                            onChange={(e) => setReplyAuthor(e.target.value)}
-                            className="sm:col-span-1 bg-[#f8fafc] text-slate-900 text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#008ecc]"
-                          />
-                          <input
-                            type="text"
-                            required
-                            placeholder={`Reply to ${cmt.author}...`}
-                            value={replyText}
-                            onChange={(e) => setReplyText(e.target.value)}
-                            className="sm:col-span-2 bg-[#f8fafc] text-slate-900 text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#008ecc]"
-                          />
+                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                          <span>
+                            Replying as: <strong className="text-[#008ecc]">{resolvedAuthorName}</strong>
+                          </span>
                         </div>
+                        <input
+                          type="text"
+                          required
+                          placeholder={`Reply to ${cmt.author}...`}
+                          value={replyText}
+                          onChange={(e) => setReplyText(e.target.value)}
+                          className="w-full bg-[#f8fafc] text-slate-900 text-xs px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#008ecc]"
+                        />
                         <div className="flex justify-end gap-2">
                           <button
                             type="button"
