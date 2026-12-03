@@ -139,8 +139,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright matching reference image */}
-        <div className="mt-12 pt-6 border-t border-sky-400/30 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200 gap-2">
+        <div className="mt-12 pt-6 border-t border-sky-400/30 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200 gap-2 text-center sm:text-left">
           <p>© 2026 Zentro.lk. All rights reserved.</p>
+          <p>
+            Design by :{' '}
+            <a
+              href="https://www.kledits.lk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white font-semibold hover:underline transition"
+            >
+              www.kledits.lk
+            </a>
+          </p>
           <p>Sri Lanka's Premier Multi-Vendor Apparel Platform</p>
         </div>
       </div>
