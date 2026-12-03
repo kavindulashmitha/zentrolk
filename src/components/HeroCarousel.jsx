@@ -120,20 +120,20 @@ export default function HeroCarousel() {
               <div className="pointer-events-none absolute -right-12 -top-16 w-44 h-44 sm:w-80 sm:h-80 rounded-full bg-white/10 blur-xs" />
               <div className="pointer-events-none absolute right-8 sm:right-20 -bottom-16 w-36 h-36 sm:w-64 sm:h-64 rounded-full border border-white/15 bg-white/5" />
 
-              {/* Horizontal Layout on ALL Devices (Phone, Tablet & Desktop!) */}
-              <div className="relative z-10 grid grid-cols-12 gap-2.5 sm:gap-6 items-center px-9 sm:px-16 py-5 sm:py-9 min-h-[168px] sm:min-h-[290px]">
+              {/* Landscape Horizontal Layout on Phone (16:7 Banner) & Desktop */}
+              <div className="relative z-10 grid grid-cols-12 gap-2 sm:gap-6 items-center px-8 sm:px-16 py-3.5 sm:py-9 min-h-[136px] sm:min-h-[290px]">
                 {/* Left Column: Text & CTA */}
-                <div className="col-span-7 space-y-1.5 sm:space-y-3 min-w-0">
-                  <span className="inline-flex items-center gap-1 text-[9px] sm:text-xs font-semibold tracking-wider text-sky-100 uppercase bg-white/10 border border-white/15 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
+                <div className="col-span-7 space-y-1 sm:space-y-3 min-w-0">
+                  <span className="inline-flex items-center gap-1 text-[8px] sm:text-xs font-semibold tracking-wider text-sky-100 uppercase bg-white/10 border border-white/15 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full max-w-full">
                     <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 shrink-0" />
                     <span className="truncate">{slide.tag}</span>
                   </span>
 
-                  <h2 className="text-base sm:text-4xl md:text-5xl font-black tracking-tight leading-tight font-sans">
+                  <h2 className="text-sm sm:text-4xl md:text-5xl font-black tracking-tight leading-tight font-sans truncate sm:whitespace-normal">
                     {slide.title}
                   </h2>
 
-                  <div className="text-xs sm:text-xl font-extrabold text-amber-300 tracking-wide">
+                  <div className="text-[11px] sm:text-xl font-extrabold text-amber-300 tracking-wide">
                     {slide.subtitle}
                   </div>
 
@@ -141,11 +141,11 @@ export default function HeroCarousel() {
                     {slide.description}
                   </p>
 
-                  <div className="pt-1 sm:pt-2">
+                  <div className="pt-0.5 sm:pt-2">
                     <button
                       type="button"
                       onClick={() => handleCtaClick(slide)}
-                      className="bg-white hover:bg-sky-50 text-[#008ecc] font-bold text-[10px] sm:text-sm px-3.5 sm:px-6 py-1.5 sm:py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1.5 cursor-pointer active:scale-95"
+                      className="bg-white hover:bg-sky-50 text-[#008ecc] font-bold text-[10px] sm:text-sm px-3 sm:px-6 py-1 sm:py-2.5 rounded-full shadow-md transition inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95"
                     >
                       <span>{slide.cta}</span>
                       <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -153,9 +153,9 @@ export default function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Right Column: Garment Visual (Stays Horizontal Beside Text on Phone!) */}
+                {/* Right Column: Landscape Garment Card on Phone, Square on Larger Screens */}
                 <div className="col-span-5 flex justify-end sm:justify-center">
-                  <div className="relative w-24 h-28 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-white/15 backdrop-blur-xs p-1 sm:p-2 border border-white/25 shadow-2xl flex items-center justify-center">
+                  <div className="relative w-32 h-20 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-white/15 backdrop-blur-xs p-1 sm:p-2 border border-white/25 shadow-2xl flex items-center justify-center">
                     <img
                       src={slide.image}
                       alt={slide.title}

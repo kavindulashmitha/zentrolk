@@ -36,15 +36,26 @@ export default function Footer() {
               </div>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-white" />
-                <span>WhatsApp: +94 76 852 1424</span>
+                <a
+                  href="https://wa.me/94768521424"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white hover:underline transition"
+                >
+                  WhatsApp: +94 76 852 1424
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-white" />
-                <span>Call Us: +94 11 234 5678</span>
+                <a href="tel:+94768521424" className="hover:text-white hover:underline transition">
+                  Call Us: +94 76 852 1424
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-white" />
-                <span>support@zentro.lk</span>
+                <a href="mailto:zentrolanka36@gmail.com" className="hover:text-white hover:underline transition">
+                  zentrolanka36@gmail.com
+                </a>
               </p>
             </div>
           </div>
