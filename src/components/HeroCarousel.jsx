@@ -91,9 +91,9 @@ export default function HeroCarousel() {
           type="button"
           onClick={prevSlide}
           aria-label="Previous slide"
-          className="absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
+          className="absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-6 h-6 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
         >
-          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-[#008ecc]" />
+          <ChevronLeft className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#008ecc]" />
         </button>
 
         {/* Navigation Arrow Right */}
@@ -101,9 +101,9 @@ export default function HeroCarousel() {
           type="button"
           onClick={nextSlide}
           aria-label="Next slide"
-          className="absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
+          className="absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-6 h-6 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
         >
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-[#008ecc]" />
+          <ChevronRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#008ecc]" />
         </button>
 
         {/* Smooth Horizontal Sliding Track */}
@@ -120,16 +120,16 @@ export default function HeroCarousel() {
               <div className="pointer-events-none absolute -right-12 -top-16 w-44 h-44 sm:w-80 sm:h-80 rounded-full bg-white/10 blur-xs" />
               <div className="pointer-events-none absolute right-8 sm:right-20 -bottom-16 w-36 h-36 sm:w-64 sm:h-64 rounded-full border border-white/15 bg-white/5" />
 
-              {/* Landscape Horizontal Layout on Phone (16:7 Banner) & Desktop */}
-              <div className="relative z-10 grid grid-cols-12 gap-2 sm:gap-6 items-center px-8 sm:px-16 py-3.5 sm:py-9 min-h-[136px] sm:min-h-[290px]">
+              {/* Landscape Horizontal Layout on Phone & Desktop */}
+              <div className="relative z-10 grid grid-cols-12 gap-2 sm:gap-6 items-center px-9 sm:px-16 py-3.5 sm:py-9 min-h-[136px] sm:min-h-[290px]">
                 {/* Left Column: Text & CTA */}
                 <div className="col-span-7 space-y-1 sm:space-y-3 min-w-0">
-                  <span className="inline-flex items-center gap-1 text-[8px] sm:text-xs font-semibold tracking-wider text-sky-100 uppercase bg-white/10 border border-white/15 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full max-w-full">
+                  <span className="inline-flex items-center gap-1 text-[7.5px] sm:text-xs font-semibold tracking-wide text-sky-100 uppercase bg-white/10 border border-white/15 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full leading-tight">
                     <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 shrink-0" />
-                    <span className="truncate">{slide.tag}</span>
+                    <span>{slide.tag}</span>
                   </span>
 
-                  <h2 className="text-sm sm:text-4xl md:text-5xl font-black tracking-tight leading-tight font-sans truncate sm:whitespace-normal">
+                  <h2 className="text-[13px] sm:text-4xl md:text-5xl font-black tracking-tight leading-tight font-sans">
                     {slide.title}
                   </h2>
 
@@ -155,7 +155,7 @@ export default function HeroCarousel() {
 
                 {/* Right Column: Landscape Garment Card on Phone, Square on Larger Screens */}
                 <div className="col-span-5 flex justify-end sm:justify-center">
-                  <div className="relative w-32 h-20 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-white/15 backdrop-blur-xs p-1 sm:p-2 border border-white/25 shadow-2xl flex items-center justify-center">
+                  <div className="relative w-24 h-16 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-xl sm:rounded-2xl overflow-hidden bg-white/15 backdrop-blur-xs p-1 sm:p-2 border border-white/25 shadow-2xl flex items-center justify-center">
                     <img
                       src={slide.image}
                       alt={slide.title}
