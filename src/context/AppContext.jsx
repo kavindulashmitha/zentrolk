@@ -463,6 +463,7 @@ export function AppProvider({ children }) {
       reviewsCount: 0,
       soldCount: 0,
       reviews: [],
+      comments: [],
       createdAt: new Date().toISOString(),
     };
 
@@ -502,6 +503,30 @@ export function AppProvider({ children }) {
       prev.map(p => p.id === productId ? { ...p, reviews: updatedReviews } : p)
     );
     patchFirestoreDoc('products', productId, { reviews: updatedReviews });
+  };
+
+  const addProductComment = (productId, comment, baseComments = []) => {
+    const prod = products.find(p => p.id === productId);
+    const existing = prod?.comments && prod.comments.length > 0 ? prod.comments : baseComments;
+    const updatedComments = [comment, ...existing];
+    setProducts(prev =>
+      prev.map(p => p.id === productId ? { ...p, comments: updatedComments } : p)
+    );
+    patchFirestoreDoc('products', productId, { comments: updatedComments });
+  };
+
+  const addProductCommentReply = (productId, commentId, reply, baseComments = []) => {
+    const prod = products.find(p => p.id === productId);
+    const existing = prod?.comments && prod.comments.length > 0 ? prod.comments : baseComments;
+    const updatedComments = existing.map(c =>
+      c.id === commentId
+        ? { ...c, replies: [...(c.replies || []), reply] }
+        : c
+    );
+    setProducts(prev =>
+      prev.map(p => p.id === productId ? { ...p, comments: updatedComments } : p)
+    );
+    patchFirestoreDoc('products', productId, { comments: updatedComments });
   };
 
   // Cart Actions
@@ -657,6 +682,8 @@ export function AppProvider({ children }) {
         rejectProduct,
         deleteProduct,
         addProductReview,
+        addProductComment,
+        addProductCommentReply,
         addToCart,
         removeFromCart,
         updateCartQty,
