@@ -3,13 +3,13 @@ import { useApp } from '../context/AppContext';
 import { Phone, Mail, MapPin, Store, ShieldCheck, Truck, ShoppingBag } from 'lucide-react';
 
 export default function Footer() {
-  const { setIsSellerModalOpen, switchRole, setActiveCategory, suppliers } = useApp();
+  const { setIsSellerModalOpen, setSellerModalTab, setActiveCategory } = useApp();
 
   return (
-    <footer className="bg-[#008ecc] text-white mt-16">
+    <footer className="bg-[#008ecc] text-white mt-12 sm:mt-16">
       {/* Main Footer Container matching MegaMart reference image! */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 lg:gap-12">
           {/* Column 1: Brand & Contact Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
@@ -36,7 +36,7 @@ export default function Footer() {
               </div>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-white" />
-                <span>WhatsApp: +94 77 123 4567</span>
+                <span>WhatsApp: +94 76 852 1424</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-white" />
@@ -104,22 +104,13 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={() => {
-                    switchRole('seller');
+                    setSellerModalTab('register');
                     setIsSellerModalOpen(true);
                   }}
-                  className="text-white font-bold bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5"
+                  className="text-white font-bold bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Store className="w-3.5 h-3.5" />
                   <span>Register Your Brand / Supplier Store</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => switchRole('admin')}
-                  className="hover:text-white hover:underline transition"
-                >
-                  Admin Quality Approval Queue
                 </button>
               </li>
               <li>

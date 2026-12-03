@@ -49,14 +49,13 @@ export default function TopBrandsSection() {
   const { setViewingSupplierId, suppliers } = useApp();
 
   return (
-    <section id="top-brands-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <section id="top-brands-section" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
       {/* MegaMart Section Header matching reference */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-        <div className="flex items-center gap-2">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans">
+      <div className="flex items-center justify-between border-b border-slate-200">
+        <div className="pb-2.5 border-b-2 border-[#008ecc]">
+          <h3 className="text-sm sm:text-lg font-bold text-slate-900 font-sans">
             Top <span className="text-[#008ecc]">Apparel Brands</span>
           </h3>
-          <div className="h-4 w-[2px] bg-slate-300" />
         </div>
 
         <button
@@ -65,15 +64,15 @@ export default function TopBrandsSection() {
             const el = document.getElementById('marketplace-products-section');
             if (el) el.scrollIntoView({ behavior: 'smooth' });
           }}
-          className="text-xs font-semibold text-[#008ecc] hover:underline flex items-center gap-0.5 cursor-pointer"
+          className="text-xs font-semibold text-[#008ecc] hover:underline flex items-center gap-0.5 pb-2 cursor-pointer"
         >
           <span>View All</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* 4 Pastel Brand Banner Cards matching Section 3 in uploaded image! */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-6">
+      {/* Horizontal Swipeable Brand Cards on Phone, 2-col Tablet, 4-col Desktop */}
+      <div className="flex sm:grid overflow-x-auto snap-x snap-mandatory sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 pt-5 pb-2 no-scrollbar">
         {BRAND_THEMES.map((theme) => {
           const supplier = suppliers.find(s => s.id === theme.supplierId) || { brandName: theme.brandName };
 
@@ -81,7 +80,7 @@ export default function TopBrandsSection() {
             <div
               key={theme.supplierId}
               onClick={() => setViewingSupplierId(theme.supplierId)}
-              className={`${theme.bgColor} ${theme.textColor} rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 overflow-hidden relative group hover:-translate-y-1`}
+              className={`${theme.bgColor} ${theme.textColor} min-w-[265px] sm:min-w-0 snap-start rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 overflow-hidden relative group hover:-translate-y-1`}
             >
               <div className="space-y-1.5 z-10 flex-1 min-w-0">
                 <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-black/10 backdrop-blur-xs inline-block">

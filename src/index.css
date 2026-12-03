@@ -3,10 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-[#f8fafc] text-[#1e293b] antialiased selection:bg-[#008ecc]/20 selection:text-[#008ecc] min-h-screen font-sans;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* Hide horizontal scrollbars for sleek swipeable carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom subtle scrollbars */

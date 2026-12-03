@@ -85,8 +85,8 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-xs">
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-        <div className="flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
           {/* Logo */}
           <div
             onClick={() => {
@@ -94,9 +94,9 @@ export default function Header() {
               setActiveCategory('all');
               setSearchQuery('');
             }}
-            className="flex items-center gap-2.5 cursor-pointer shrink-0 group"
+            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0 group"
           >
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-black flex items-center justify-center shadow-sm border border-slate-200 group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden bg-black flex items-center justify-center shadow-sm border border-slate-200 group-hover:scale-105 transition-transform">
               <img
                 src="/assets/zentro-logo.jpg"
                 alt="ZENTRO.LK"
@@ -104,16 +104,16 @@ export default function Header() {
               />
             </div>
             <div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#008ecc] font-sans">
+              <span className="text-lg sm:text-2xl font-black tracking-tight text-[#008ecc] font-sans leading-none block">
                 Zentro<span className="text-slate-900">.lk</span>
               </span>
-              <span className="block text-[10px] text-slate-500 tracking-wider font-semibold uppercase">
+              <span className="hidden sm:block text-[10px] text-slate-500 tracking-wider font-semibold uppercase mt-0.5">
                 Wear Your Style
               </span>
             </div>
           </div>
 
-          {/* MegaMart Centered Search Input with Category Button */}
+          {/* Desktop Search Input */}
           <form
             onSubmit={handleSearchSubmit}
             className="flex-1 max-w-2xl hidden md:flex items-center relative"
@@ -139,7 +139,7 @@ export default function Header() {
           </form>
 
           {/* Right Navigation: Seller Profile OR Login ⌵, Register ⌵, Cart */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <div className="flex items-center gap-1 sm:gap-2.5">
             {/* If Logged in as APPROVED Seller, show + Add Item button & Brand Profile */}
             {isApprovedSeller ? (
               <>
@@ -364,7 +364,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="flex items-center gap-2 bg-[#f3f9fb] hover:bg-slate-100 text-slate-800 py-2 px-3 sm:px-4 rounded-xl border border-slate-200 transition cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 bg-[#f3f9fb] hover:bg-slate-100 text-slate-800 py-1.5 sm:py-2 px-2.5 sm:px-4 rounded-xl border border-slate-200 transition cursor-pointer"
             >
               <div className="relative">
                 <ShoppingCart className="w-4 h-4 text-[#008ecc]" />
@@ -379,8 +379,33 @@ export default function Header() {
           </div>
         </div>
 
+        {/* Mobile Search Bar (Visible on Phones & Small Tablets) */}
+        <form
+          onSubmit={handleSearchSubmit}
+          className="flex md:hidden items-center mt-2.5"
+        >
+          <div className="w-full flex items-center bg-[#f3f9fb] border border-slate-200 focus-within:border-[#008ecc] rounded-xl overflow-hidden shadow-xs">
+            <div className="pl-3 text-slate-400">
+              <Search className="w-4 h-4 text-[#008ecc]" />
+            </div>
+            <input
+              type="text"
+              placeholder="Search shirts, dresses, Aveensa..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent text-slate-900 placeholder-slate-400 text-xs px-2.5 py-2 focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="bg-[#008ecc] text-white font-bold text-[11px] px-3.5 py-2 shrink-0 cursor-pointer"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+
         {/* MegaMart Category Pills Navigation Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 mt-2 border-t border-slate-100 text-xs">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 sm:pt-3 mt-2 border-t border-slate-100 text-[11px] sm:text-xs">
           {navCategories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (

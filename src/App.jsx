@@ -119,17 +119,16 @@ export default function App() {
             {/* 1. Hero Carousel Banner (SMART WEARABLE UP TO 80% OFF) */}
             <HeroCarousel />
 
-            {/* 2. Section: Grab the best deal on Apparel (Matches Section 1 in Uploaded Image!) */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans">
+            {/* 2. Section: Grab the best deal on Apparel */}
+            <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6">
+              <div className="flex items-center justify-between border-b border-slate-200">
+                <div className="pb-2.5 border-b-2 border-[#008ecc]">
+                  <h3 className="text-sm sm:text-lg font-bold text-slate-900 font-sans">
                     Grab the best deal on <span className="text-[#008ecc]">{activeCategory === 'all' ? 'Apparel' : activeCategory}</span>
                   </h3>
-                  <div className="h-4 w-[2px] bg-slate-300" />
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 pb-2">
                   {searchQuery && (
                     <button
                       type="button"
@@ -137,7 +136,7 @@ export default function App() {
                       className="text-xs text-[#008ecc] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      <span>Clear Search</span>
+                      <span className="hidden sm:inline">Clear Search</span>
                     </button>
                   )}
                   <button
@@ -151,7 +150,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Deal Cards Row matching reference Section 1 */}
+              {/* Deal Cards Grid */}
               {filteredProducts.length === 0 ? (
                 <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 my-4 shadow-xs">
                   <ShoppingBag className="w-10 h-10 text-slate-300 mx-auto mb-2" />
@@ -167,7 +166,7 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5 pt-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-5 pt-4 sm:pt-6">
                   {filteredProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
@@ -175,28 +174,27 @@ export default function App() {
               )}
             </section>
 
-            {/* 3. Section: Shop From Top Categories (Circular Avatars matching Section 2 in Uploaded Image!) */}
+            {/* 3. Section: Shop From Top Categories */}
             <CategoryCircles />
 
-            {/* 4. Section: Top Apparel Brands (Pastel Cards matching Section 3 in Uploaded Image!) */}
+            {/* 4. Section: Top Apparel Brands */}
             <TopBrandsSection />
 
             {/* 5. Section: Daily Essentials / All Live Collections */}
-            <section id="marketplace-products-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans">
+            <section id="marketplace-products-section" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+              <div className="flex items-center justify-between border-b border-slate-200">
+                <div className="pb-2.5 border-b-2 border-[#008ecc]">
+                  <h3 className="text-sm sm:text-lg font-bold text-slate-900 font-sans">
                     Trending <span className="text-[#008ecc]">Factory Direct Collections</span>
                   </h3>
-                  <div className="h-4 w-[2px] bg-slate-300" />
                 </div>
 
-                <div className="text-xs text-slate-500 font-medium">
-                  Total <strong className="text-[#008ecc] font-bold">{approvedProducts.length}</strong> items in marketplace
+                <div className="text-[11px] sm:text-xs text-slate-500 font-medium pb-2">
+                  Total <strong className="text-[#008ecc] font-bold">{approvedProducts.length}</strong> items
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pt-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6 pt-4 sm:pt-6">
                 {approvedProducts.slice(0, 8).map((product) => (
                   <ProductCard key={`trending-${product.id}`} product={product} />
                 ))}

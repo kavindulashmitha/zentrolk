@@ -52,28 +52,27 @@ export default function CategoryCircles() {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
       {/* MegaMart Section Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200">
-        <div className="flex items-center gap-2">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 font-sans">
+      <div className="flex items-center justify-between border-b border-slate-200">
+        <div className="pb-2.5 border-b-2 border-[#008ecc]">
+          <h3 className="text-sm sm:text-lg font-bold text-slate-900 font-sans">
             Shop From <span className="text-[#008ecc]">Top Categories</span>
           </h3>
-          <div className="h-4 w-[2px] bg-slate-300" />
         </div>
 
         <button
           type="button"
           onClick={() => { setActiveCategory('all'); setViewingSupplierId(null); }}
-          className="text-xs font-semibold text-[#008ecc] hover:underline flex items-center gap-0.5 cursor-pointer"
+          className="text-xs font-semibold text-[#008ecc] hover:underline flex items-center gap-0.5 pb-2 cursor-pointer"
         >
           <span>View All</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Circular Icons Row matching Uploaded MegaMart Image! */}
-      <div className="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar pt-6 pb-2">
+      {/* Circular Icons Row (Horizontally Scrollable on Phone) */}
+      <div className="flex items-center lg:justify-between gap-4 sm:gap-5 overflow-x-auto snap-x no-scrollbar pt-5 pb-2">
         {CATEGORY_CIRCLES.map((cat) => {
           const isSelected = activeCategory === (cat.categoryTarget || cat.id);
           return (
