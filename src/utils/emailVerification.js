@@ -8,7 +8,7 @@ export function generateOtpCode() {
 }
 
 /**
- * Sends a 6-digit verification code directly to the customer's email via EmailJS REST API.
+ * Sends a 6-digit verification code directly to the customer's email inbox via EmailJS.
  */
 export async function sendVerificationEmail({ toEmail, toName, code }) {
   const expiryTime = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString('en-LK', {

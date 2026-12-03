@@ -12,7 +12,7 @@ import { generateOtpCode, sendVerificationEmail } from '../utils/emailVerificati
 
 /**
  * Shared Email OTP Verification UI for Customer Registration & Checkout.
- * Sends a 6-digit OTP directly to the customer's email via EmailJS without exposing it on screen.
+ * Sends a real 6-digit OTP to the customer's email inbox via EmailJS without exposing it on screen.
  */
 export default function EmailVerificationField({
   email,
@@ -31,7 +31,7 @@ export default function EmailVerificationField({
   const [enteredCode, setEnteredCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Reset local verification flow if parent resets email/verification state
+  // Reset local verification flow if parent clears email
   useEffect(() => {
     if (!email) {
       setIsCodeSent(false);
