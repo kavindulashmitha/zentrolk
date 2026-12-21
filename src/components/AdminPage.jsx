@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
+import { verifyAdminCredentials } from '../utils/adminAuth';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   Search,
   Check,
   Eye,
+  EyeOff,
   Trash2,
   Phone,
   MapPin,
@@ -42,10 +44,35 @@ export default function AdminPage({ onNavigateToStore }) {
     notify
   } = useApp();
 
-  // Admin login credentials state
-  const [adminEmail, setAdminEmail] = useState('admin@zentro.lk');
-  const [adminPassword, setAdminPassword] = useState('admin123');
+  // Admin login credentials state (never pre-filled)
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
   const [loginError, setLoginError] = useState('');
+  const [failedAttempts, setFailedAttempts] = useState(() => {
+    return Number(sessionStorage.getItem('zentro_admin_fails') || '0');
+  });
+  const [lockedUntil, setLockedUntil] = useState(() => {
+    return Number(sessionStorage.getItem('zentro_admin_lock') || '0');
+  });
+  const [nowTick, setNowTick] = useState(Date.now());
+
+  useEffect(() => {
+    if (!lockedUntil || lockedUntil <= Date.now()) return;
+    const timer = setInterval(() => {
+      const current = Date.now();
+      setNowTick(current);
+      if (current >= lockedUntil) {
+        setLockedUntil(0);
+        setFailedAttempts(0);
+        sessionStorage.removeItem('zentro_admin_lock');
+        sessionStorage.removeItem('zentro_admin_fails');
+        clearInterval(timer);
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [lockedUntil]);
 
   // Main Section: 'suppliers' | 'products'
   const [mainSection, setMainSection] = useState('suppliers');
@@ -64,21 +91,49 @@ export default function AdminPage({ onNavigateToStore }) {
   const [supplierRejectReason, setSupplierRejectReason] = useState('');
 
   // Handle Admin Login
-  const handleAdminLogin = (e) => {
+  const handleAdminLogin = async (e) => {
     e.preventDefault();
-    if (
-      (adminEmail === 'admin@zentro.lk' || adminEmail === 'admin') &&
-      adminPassword === 'admin123'
-    ) {
-      setCurrentUser({
-        role: 'admin',
-        name: 'Super Admin',
-        email: 'admin@zentro.lk'
-      });
-      setLoginError('');
-      notify('Super Admin Portal වෙත සාර්ථකව පිවිසුණි.', 'success');
-    } else {
-      setLoginError('වලංගු නොවන විද්‍යුත් තැපෑලක් හෝ මුරපදයකි. (Default: admin@zentro.lk / admin123)');
+    const now = Date.now();
+    if (lockedUntil > now) {
+      const secs = Math.ceil((lockedUntil - now) / 1000);
+      setLoginError(`බොහෝ වාර ගණනක් වැරදි මුරපද ඇතුළත් කර ඇත. කරුණාකර තත්පර ${secs} කට පසු නැවත උත්සාහ කරන්න.`);
+      return;
+    }
+
+    setIsVerifying(true);
+    try {
+      const result = await verifyAdminCredentials(adminEmail, adminPassword);
+      if (result.ok) {
+        setCurrentUser({
+          role: 'admin',
+          adminAuthVersion: 2,
+          name: 'Super Admin',
+          email: result.email
+        });
+        setAdminPassword('');
+        setLoginError('');
+        setFailedAttempts(0);
+        setLockedUntil(0);
+        sessionStorage.removeItem('zentro_admin_fails');
+        sessionStorage.removeItem('zentro_admin_lock');
+        notify('Super Admin Portal වෙත සාර්ථකව පිවිසුණි.', 'success');
+      } else {
+        const nextFails = failedAttempts + 1;
+        setFailedAttempts(nextFails);
+        sessionStorage.setItem('zentro_admin_fails', String(nextFails));
+
+        if (nextFails >= 5) {
+          const lockEnd = Date.now() + 60 * 1000;
+          setLockedUntil(lockEnd);
+          setNowTick(Date.now());
+          sessionStorage.setItem('zentro_admin_lock', String(lockEnd));
+          setLoginError('වැරදි උත්සාහයන් 5 ක් සිදු වූ බැවින් තත්පර 60 ක් සඳහා පිවිසීම අවහිර කරන ලදී.');
+        } else {
+          setLoginError('වලංගු නොවන විද්‍යුත් තැපෑලක් හෝ මුරපදයකි. කරුණාකර නැවත පරීක්ෂා කරන්න.');
+        }
+      }
+    } finally {
+      setIsVerifying(false);
     }
   };
 
@@ -90,8 +145,11 @@ export default function AdminPage({ onNavigateToStore }) {
     }
   };
 
-  // If user is NOT yet logged in as Admin, show high security login form
-  if (currentUser.role !== 'admin') {
+  const isLocked = lockedUntil > nowTick;
+  const remainingLockSeconds = isLocked ? Math.ceil((lockedUntil - nowTick) / 1000) : 0;
+
+  // If user is NOT yet logged in with verified v2 Admin session, show login form
+  if (currentUser.role !== 'admin' || currentUser.adminAuthVersion !== 2) {
     return (
       <div className="min-h-screen bg-[#0d0d14] flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-md bg-[#161622] border border-amber-500/40 rounded-3xl shadow-2xl p-6 sm:p-8 animate-in fade-in duration-200">
@@ -116,13 +174,14 @@ export default function AdminPage({ onNavigateToStore }) {
           <form onSubmit={handleAdminLogin} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Admin Username / Email
+                Admin Email
               </label>
               <input
-                type="text"
+                type="email"
+                autoComplete="username"
                 value={adminEmail}
                 onChange={(e) => setAdminEmail(e.target.value)}
-                placeholder="admin@zentro.lk"
+                placeholder="Enter admin email"
                 className="w-full bg-[#1e1e2d] text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-400 font-mono"
                 required
               />
@@ -132,25 +191,40 @@ export default function AdminPage({ onNavigateToStore }) {
               <label className="block text-xs font-semibold text-slate-300 mb-1">
                 Admin Password
               </label>
-              <input
-                type="password"
-                value={adminPassword}
-                onChange={(e) => setAdminPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-[#1e1e2d] text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-400 font-mono"
-                required
-              />
-              <span className="text-[10px] text-slate-500 mt-1 block">
-                Default Credentials: <code className="text-amber-400 font-mono">admin@zentro.lk</code> / <code className="text-amber-400 font-mono">admin123</code>
-              </span>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-[#1e1e2d] text-white text-xs sm:text-sm pl-4 pr-10 py-2.5 rounded-xl border border-white/10 focus:outline-none focus:border-amber-400 font-mono"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold text-sm py-3 rounded-xl shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-2 mt-2"
+              disabled={isVerifying || isLocked}
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 disabled:cursor-not-allowed text-black font-bold text-sm py-3 rounded-xl shadow-lg transition active:scale-98 cursor-pointer flex items-center justify-center gap-2 mt-2"
             >
               <Lock className="w-4 h-4" />
-              <span>Login as Super Admin</span>
+              <span>
+                {isLocked
+                  ? `Locked (${remainingLockSeconds}s)`
+                  : isVerifying
+                  ? 'Verifying...'
+                  : 'Login as Super Admin'}
+              </span>
             </button>
           </form>
 

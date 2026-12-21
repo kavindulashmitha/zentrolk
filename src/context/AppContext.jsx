@@ -602,13 +602,9 @@ export function AppProvider({ children }) {
     notify('Demo data reset to default state.');
   };
 
-  // Switch role convenience
+  // Switch role convenience (admin elevation requires password login via /admin)
   const switchRole = (role, supplierId = 'sup-1') => {
-    if (role === 'admin') {
-      setCurrentUser({ role: 'admin', name: 'Platform Admin', email: 'admin@zentro.lk' });
-      setIsAdminModalOpen(true);
-      notify('Switched to Admin Role. You have full approval control.');
-    } else if (role === 'seller') {
+    if (role === 'seller') {
       const targetId = supplierId || currentUser.supplierId;
       const sup = suppliers.find(s => s.id === targetId) || suppliers[0];
       setCurrentUser({
