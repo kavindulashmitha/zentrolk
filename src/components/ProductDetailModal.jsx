@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
+import SupplierLogo from './SupplierLogo';
 import {
   X,
   Store,
@@ -389,6 +390,16 @@ export default function ProductDetailModal() {
             {/* Right Column: Information, Supplier Store CTA, Sizes, Actions */}
             <div className="md:col-span-6 flex flex-col justify-between space-y-4">
               <div className="space-y-4">
+                {/* Brand badge with small logo on left */}
+                <button
+                  type="button"
+                  onClick={handleVisitSupplierStore}
+                  className="inline-flex items-center gap-1.5 bg-[#f3f9fb] hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-full text-xs font-bold text-[#008ecc] transition cursor-pointer"
+                >
+                  <SupplierLogo supplier={supplier} supplierId={liveProduct.supplierId} brandName={liveProduct.brandName} size="xs" />
+                  <span>{supplier.brandName}</span>
+                </button>
+
                 {/* Title */}
                 <h2 className="text-lg sm:text-2xl font-black text-slate-900 leading-tight font-sans">
                   {liveProduct.title}

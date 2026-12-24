@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import ProductCard from './ProductCard';
+import SupplierLogo from './SupplierLogo';
 import {
   ArrowLeft,
   BadgeCheck,
@@ -65,8 +66,9 @@ export default function BrandStoreView() {
 
           <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
             <span>Official Brand Store:</span>
-            <strong className="text-slate-900 bg-slate-100 px-2.5 py-1 rounded-full font-bold">
-              {supplier.brandName}
+            <strong className="text-slate-900 bg-slate-100 px-2.5 py-1 rounded-full font-bold inline-flex items-center gap-1.5">
+              <SupplierLogo supplier={supplier} brandName={supplier.brandName} size="xs" />
+              <span>{supplier.brandName}</span>
             </strong>
           </div>
         </div>

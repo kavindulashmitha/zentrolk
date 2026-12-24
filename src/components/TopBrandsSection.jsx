@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
+import SupplierLogo from './SupplierLogo';
+import { ChevronRight, ArrowRight } from 'lucide-react';
 
 const BRAND_THEMES = [
   {
@@ -83,8 +84,9 @@ export default function TopBrandsSection() {
               className={`${theme.bgColor} ${theme.textColor} min-w-[265px] sm:min-w-0 snap-start rounded-2xl p-4 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 overflow-hidden relative group hover:-translate-y-1`}
             >
               <div className="space-y-1.5 z-10 flex-1 min-w-0">
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-black/10 backdrop-blur-xs inline-block">
-                  {supplier.brandName}
+                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-black/10 backdrop-blur-xs inline-flex items-center gap-1.5 max-w-full">
+                  <SupplierLogo supplier={supplier} brandName={theme.brandName} size="xs" />
+                  <span className="truncate">{supplier.brandName}</span>
                 </span>
 
                 <div className="text-base sm:text-lg font-black tracking-tight leading-tight">

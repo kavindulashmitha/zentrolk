@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
+import SupplierLogo from './SupplierLogo';
 import {
   Search,
   ShoppingCart,
@@ -160,7 +161,12 @@ export default function Header() {
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                     className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#008ecc] bg-[#f3f9fb] border border-[#008ecc]/30 hover:border-[#008ecc] transition cursor-pointer py-1.5 px-3 rounded-xl"
                   >
-                    <Store className="w-4 h-4 text-[#008ecc]" />
+                    <SupplierLogo
+                      supplierId={currentUser.supplierId}
+                      brandName={currentUser.brandName}
+                      src={currentUser.logo}
+                      size="sm"
+                    />
                     <span className="max-w-[110px] sm:max-w-[140px] truncate">{currentUser.brandName || 'My Catalog'}</span>
                     <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                   </button>
@@ -171,8 +177,14 @@ export default function Header() {
                       <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         Catalog Account
                       </div>
-                      <div className="text-xs font-bold text-slate-900 truncate">
-                        {currentUser.brandName}
+                      <div className="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5 mt-0.5">
+                        <SupplierLogo
+                          supplierId={currentUser.supplierId}
+                          brandName={currentUser.brandName}
+                          src={currentUser.logo}
+                          size="xs"
+                        />
+                        <span className="truncate">{currentUser.brandName}</span>
                       </div>
                       <div className="text-[11px] text-slate-500 truncate">
                         {currentUser.name}

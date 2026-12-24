@@ -279,11 +279,37 @@ export function AppProvider({ children }) {
       supplierId: newId,
       brandName: supplierData.brandName,
       phone: supplierData.phone,
+      logo: newSupplier.logo,
       supplierStatus: 'pending',
     });
 
     notify(`අයදුම්පත Firebase Database වෙත යොමු විය! Admin approve කරන තෙක් ඇඳුම් ඇතුළත් කළ නොහැක.`, 'info');
     return newSupplier;
+  };
+
+  const updateSupplierLogo = (supplierId, logoUrl) => {
+    const cleanLogo = (logoUrl || '').trim();
+    if (!supplierId || !cleanLogo) return;
+
+    const target = suppliers.find(s => s.id === supplierId);
+    setSuppliers(prev =>
+      prev.map(s => s.id === supplierId ? { ...s, logo: cleanLogo } : s)
+    );
+
+    if (target) {
+      saveFirestoreDoc('suppliers', supplierId, { ...target, logo: cleanLogo });
+    } else {
+      patchFirestoreDoc('suppliers', supplierId, { logo: cleanLogo });
+    }
+
+    setCurrentUser(prev => {
+      if (prev.role === 'seller' && prev.supplierId === supplierId) {
+        return { ...prev, logo: cleanLogo };
+      }
+      return prev;
+    });
+
+    notify('Brand Logo එක සාර්ථකව update කරන ලදී!', 'success');
   };
 
   const approveSupplier = (supplierId) => {
@@ -335,6 +361,7 @@ export function AppProvider({ children }) {
       supplierId: sup.id,
       brandName: sup.brandName,
       phone: sup.phone,
+      logo: sup.logo,
       supplierStatus: effectiveStatus,
     });
 
@@ -667,6 +694,7 @@ export function AppProvider({ children }) {
         notification,
         notify,
         registerSupplier,
+        updateSupplierLogo,
         approveSupplier,
         rejectSupplier,
         loginSupplierAccount,

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import SupplierLogo from './SupplierLogo';
 import {
   X,
   ShoppingCart,
@@ -77,8 +78,9 @@ export default function CartDrawer() {
                   />
 
                   <div className="flex-1 min-w-0">
-                    <span className="text-[10px] text-amber-400 font-semibold block uppercase">
-                      {item.brandName}
+                    <span className="text-[10px] text-amber-400 font-semibold inline-flex items-center gap-1 uppercase">
+                      <SupplierLogo supplierId={item.supplierId} brandName={item.brandName} size="xs" />
+                      <span className="truncate">{item.brandName}</span>
                     </span>
                     <h5 className="text-xs font-bold text-white truncate">
                       {item.title}

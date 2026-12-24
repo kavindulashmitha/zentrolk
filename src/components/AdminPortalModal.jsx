@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
+import SupplierLogo from './SupplierLogo';
 import {
   X,
   ShieldCheck,
@@ -443,9 +444,7 @@ export default function AdminPortalModal() {
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                           {/* Supplier info */}
                           <div className="flex items-start gap-4">
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-blue-500/20 border border-amber-500/30 flex items-center justify-center shrink-0 text-amber-300 font-bold text-lg">
-                              <Store className="w-7 h-7 text-amber-400" />
-                            </div>
+                            <SupplierLogo supplier={sup} brandName={sup.brandName} size="xl" />
 
                             <div className="space-y-1.5">
                               <div className="flex items-center gap-2 flex-wrap">
@@ -668,8 +667,9 @@ export default function AdminPortalModal() {
 
                           <div className="space-y-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                                {prod.brandName} (Supplier)
+                              <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 inline-flex items-center gap-1.5">
+                                <SupplierLogo supplierId={prod.supplierId} brandName={prod.brandName} size="xs" />
+                                <span>{prod.brandName} (Supplier)</span>
                               </span>
                               <span className="text-[11px] text-slate-300 bg-white/5 px-2 py-0.5 rounded">
                                 {prod.category}

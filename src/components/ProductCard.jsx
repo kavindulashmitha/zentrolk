@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { ShoppingBag, Star, Store } from 'lucide-react';
+import SupplierLogo from './SupplierLogo';
+import { ShoppingBag, Star } from 'lucide-react';
 
 export default function ProductCard({ product }) {
   const { setSelectedProduct, setViewingSupplierId } = useApp();
@@ -24,15 +25,15 @@ export default function ProductCard({ product }) {
       onClick={() => setSelectedProduct(product)}
       className="group bg-white border border-slate-200/90 hover:border-[#008ecc] rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:shadow-sky-900/10 transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 relative"
     >
-      {/* Top Row: Brand link on Left, Blue Discount Badge on Right */}
+      {/* Top Row: Brand link (with small logo on the left) & Discount Badge on Right */}
       <div className="pt-2.5 px-2.5 sm:px-3 flex items-center justify-between gap-1.5">
         <button
           type="button"
           onClick={handleBrandClick}
-          className="text-[10px] sm:text-[11px] font-bold text-[#008ecc] hover:underline flex items-center gap-1 truncate max-w-[100px] sm:max-w-[130px] cursor-pointer"
+          className="text-[10px] sm:text-[11px] font-bold text-[#008ecc] hover:underline flex items-center gap-1.5 truncate max-w-[125px] sm:max-w-[155px] cursor-pointer"
           title="View Brand Store"
         >
-          <Store className="w-3 h-3 shrink-0" />
+          <SupplierLogo supplierId={product.supplierId} brandName={product.brandName} size="xs" />
           <span className="truncate">{product.brandName}</span>
         </button>
 

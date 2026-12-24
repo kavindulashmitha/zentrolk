@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { uploadToCloudinary, CLOUDINARY_CONFIG } from '../utils/cloudinary';
 import { buildOwnerWhatsAppUrl } from '../utils/whatsapp';
+import SupplierLogo from './SupplierLogo';
 import {
   X,
   Store,
@@ -54,6 +55,7 @@ export default function SellerPortalModal() {
     suppliers,
     products,
     registerSupplier,
+    updateSupplierLogo,
     loginSupplierAccount,
     addProduct,
     deleteProduct,
@@ -75,14 +77,17 @@ export default function SellerPortalModal() {
   const [activeTab, setActiveTab] = useState('register');
   const [ownerWaUrl, setOwnerWaUrl] = useState('');
 
-  // Registration Form State (Name, Catalog Name, Address, WhatsApp, Password)
+  // Registration Form State (Name, Catalog Name, Logo, Address, WhatsApp, Password)
   const [regForm, setRegForm] = useState({
     ownerName: '',
     brandName: '', // Catalog Name
+    logo: '',
     phone: '', // WhatsApp
     address: '',
     password: '',
   });
+  const [logoUploading, setLogoUploading] = useState(false);
+  const [logoUrlInput, setLogoUrlInput] = useState('');
 
   // Supplier Login State
   const [loginForm, setLoginForm] = useState({
@@ -191,6 +196,30 @@ export default function SellerPortalModal() {
       } else {
         setActiveTab('pending-screen');
       }
+    }
+  };
+
+  // Upload Brand Logo directly to Cloudinary Cloud
+  const handleLogoFileUpload = async (e, mode = 'dashboard') => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setLogoUploading(true);
+    try {
+      const { url } = await uploadToCloudinary(file);
+      if (mode === 'register') {
+        setRegForm(prev => ({ ...prev, logo: url }));
+        notify('Brand Logo එක Cloudinary වෙත Upload විය!', 'success');
+      } else {
+        const targetId = currentUser.supplierId || activeSupplier?.id;
+        updateSupplierLogo(targetId, url);
+        setLogoUrlInput(url);
+      }
+    } catch (err) {
+      notify(`Logo Upload Error: ${err.message}`, 'error');
+    } finally {
+      setLogoUploading(false);
+      e.target.value = '';
     }
   };
 
@@ -308,9 +337,19 @@ export default function SellerPortalModal() {
         {/* Header Bar */}
         <div className="bg-[#f8fafc] border-b border-slate-200 px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#008ecc] text-white flex items-center justify-center shadow-md">
-              <Store className="w-5 h-5" />
-            </div>
+            {isApprovedSupplier || isPendingSupplier ? (
+              <SupplierLogo
+                supplier={activeSupplier}
+                supplierId={currentUser.supplierId}
+                brandName={currentBrandName}
+                src={currentUser.logo}
+                size="lg"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-2xl bg-[#008ecc] text-white flex items-center justify-center shadow-md">
+                <Store className="w-5 h-5" />
+              </div>
+            )}
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-slate-900 font-sans">
@@ -412,6 +451,22 @@ export default function SellerPortalModal() {
                   </span>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setLogoUrlInput(activeSupplier?.logo || currentUser.logo || '');
+                  setActiveTab('logo');
+                }}
+                className={`py-3 px-4 font-bold border-b-2 transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  activeTab === 'logo'
+                    ? 'border-[#008ecc] text-[#008ecc]'
+                    : 'border-transparent text-slate-500 hover:text-slate-900'
+                }`}
+              >
+                <Camera className="w-4 h-4" />
+                <span>Brand Logo (Logo එක)</span>
+              </button>
             </>
           )}
         </div>
@@ -468,6 +523,47 @@ export default function SellerPortalModal() {
                   />
                 </div>
                 <span className="text-[10px] text-slate-500">වෙබ් සයිට් එකේ ඔබගේ නමින් හැදෙන Catalog ගිණුමේ නම</span>
+              </div>
+
+              {/* Brand / Catalog Logo Upload (Optional) */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-slate-800 block">
+                  Brand / Catalog Logo එක (Logo Image - Optional)
+                </label>
+                <div className="bg-white border border-slate-300 rounded-xl p-3 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {regForm.logo ? (
+                      <img
+                        src={regForm.logo}
+                        alt="Logo preview"
+                        className="w-11 h-11 rounded-xl object-cover border border-slate-200 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-11 h-11 rounded-xl bg-[#f0f9ff] border border-sky-200 text-[#008ecc] flex items-center justify-center shrink-0">
+                        <Camera className="w-5 h-5" />
+                      </div>
+                    )}
+                    <div className="text-[11px] text-slate-600 truncate">
+                      {regForm.logo ? (
+                        <span className="text-emerald-700 font-bold">✓ Brand Logo එක Upload වී ඇත</span>
+                      ) : (
+                        <span>ඔබේ Brand Logo එක Upload කරන්න (නම අසලින්ම පෙන්වයි)</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <label className={`inline-flex items-center gap-1.5 bg-[#008ecc] hover:bg-[#0077b0] text-white text-[11px] font-bold py-2 px-3 rounded-xl cursor-pointer transition shrink-0 ${logoUploading ? 'opacity-60 pointer-events-none' : ''}`}>
+                    {logoUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                    <span>{logoUploading ? 'Uploading...' : regForm.logo ? 'Change Logo' : 'Upload Logo'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={logoUploading}
+                      onChange={(e) => handleLogoFileUpload(e, 'register')}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
               </div>
 
               {/* 3. Address */}
@@ -566,9 +662,12 @@ export default function SellerPortalModal() {
 
               {/* Submitted Details Card */}
               <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs text-left text-xs space-y-2 max-w-sm mx-auto">
-                <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                <div className="flex justify-between items-center border-b border-slate-100 pb-1.5">
                   <span className="text-slate-500">Catalog Name:</span>
-                  <strong className="text-slate-900">{currentBrandName}</strong>
+                  <strong className="text-slate-900 inline-flex items-center gap-1.5">
+                    <SupplierLogo supplier={activeSupplier} brandName={currentBrandName} src={regForm.logo} size="xs" />
+                    <span>{currentBrandName}</span>
+                  </strong>
                 </div>
                 <div className="flex justify-between border-b border-slate-100 pb-1.5">
                   <span className="text-slate-500">Applicant:</span>
@@ -682,13 +781,24 @@ export default function SellerPortalModal() {
                 <div className="flex items-start gap-2.5">
                   <Sparkles className="w-5 h-5 text-[#008ecc] shrink-0 mt-0.5" />
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <h4 className="font-bold text-[#008ecc] text-sm">
                         ඇඳුම ඇතුළත් කිරීමේ පෝරමය
                       </h4>
-                      <span className="text-[10px] font-bold bg-white text-slate-800 px-2 py-0.5 rounded-full border border-sky-200">
-                        Catalog: {currentBrandName}
+                      <span className="text-[10px] font-bold bg-white text-slate-800 px-2 py-0.5 rounded-full border border-sky-200 inline-flex items-center gap-1.5">
+                        <SupplierLogo supplier={activeSupplier} brandName={currentBrandName} src={currentUser.logo} size="xs" />
+                        <span>Catalog: {currentBrandName}</span>
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLogoUrlInput(activeSupplier?.logo || currentUser.logo || '');
+                          setActiveTab('logo');
+                        }}
+                        className="text-[10px] font-bold text-[#008ecc] hover:underline cursor-pointer"
+                      >
+                        Change Logo
+                      </button>
                     </div>
                     <p className="mt-0.5 leading-relaxed text-slate-600">
                       ඔබගේ Catalog එක Admin විසින් අනුමත කර ඇත. ඔබ මෙහි ඇතුළත් කරන අලුත් ඇඳුම් කෙලින්ම <strong>Admin Review</strong> එකට යොමු වන අතර, ඇඩ්මින් අනුමත කළ පසු public store එකට live වේ.
@@ -1090,6 +1200,109 @@ export default function SellerPortalModal() {
                     </div>
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* SECTION 6: BRAND LOGO MANAGEMENT */}
+          {activeTab === 'logo' && isApprovedSupplier && (
+            <div className="max-w-xl mx-auto space-y-5 py-2">
+              <div className="bg-[#f0f9ff] border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 flex items-start gap-3">
+                <Camera className="w-5 h-5 text-[#008ecc] shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-bold text-[#008ecc] text-sm">
+                    ඔබගේ Brand / Catalog Logo එක එක් කරන්න හෝ වෙනස් කරන්න
+                  </h4>
+                  <p className="mt-0.5 text-slate-600 leading-relaxed">
+                    මෙම Logo එක වෙබ් අඩවියේ සෑම Product Card එකකම සහ Store පිටුවේ ඔබගේ නමේ <strong>වම් පසින් (Left)</strong> කුඩාවට ප්‍රදර්ශනය වේ.
+                  </p>
+                </div>
+              </div>
+
+              {/* Current & Product Card Preview */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5 shadow-xs">
+                <SupplierLogo
+                  supplier={activeSupplier}
+                  supplierId={currentUser.supplierId}
+                  brandName={currentBrandName}
+                  src={currentUser.logo}
+                  size="xl"
+                />
+
+                <div className="flex-1 space-y-2 text-center sm:text-left">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Product Card Preview (පාරිභෝගිකයන්ට පෙනෙන ආකාරය)
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 bg-[#f8fafc] border border-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold text-[#008ecc]">
+                    <SupplierLogo
+                      supplier={activeSupplier}
+                      supplierId={currentUser.supplierId}
+                      brandName={currentBrandName}
+                      src={currentUser.logo}
+                      size="xs"
+                    />
+                    <span>{currentBrandName}</span>
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    නමට වම් පැත්තෙන් කුඩා Logo එක ස්වයංක්‍රීයව සෑම ඇඳුමකම ඉහළින් පෙන්වයි.
+                  </p>
+                </div>
+              </div>
+
+              {/* Upload via Cloudinary */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h5 className="text-xs font-bold text-slate-900">
+                      1. දුරකථනයෙන් හෝ පරිගණකයෙන් Logo Upload කරන්න
+                    </h5>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      PNG, JPG හෝ WebP Logo ගොනුවක් තෝරන්න (Cloudinary Cloud වෙත save වේ)
+                    </p>
+                  </div>
+
+                  <label className={`inline-flex items-center justify-center gap-2 bg-[#008ecc] hover:bg-[#0077b0] text-white text-xs font-bold py-2.5 px-4 rounded-xl cursor-pointer transition shadow-sm shrink-0 ${logoUploading ? 'opacity-60 pointer-events-none' : ''}`}>
+                    {logoUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    <span>{logoUploading ? 'Uploading Logo...' : 'Upload New Logo'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={logoUploading}
+                      onChange={(e) => handleLogoFileUpload(e, 'dashboard')}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                {/* Or Paste URL */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!logoUrlInput.trim()) return;
+                    const targetId = currentUser.supplierId || activeSupplier?.id;
+                    updateSupplierLogo(targetId, logoUrlInput.trim());
+                  }}
+                  className="pt-4 border-t border-slate-100 space-y-2"
+                >
+                  <label className="text-xs font-bold text-slate-800 block">
+                    2. හෝ Image URL එකක් ඇතුළත් කරන්න (Optional URL)
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="url"
+                      placeholder="https://example.com/your-brand-logo.png"
+                      value={logoUrlInput}
+                      onChange={(e) => setLogoUrlInput(e.target.value)}
+                      className="flex-1 bg-[#f8fafc] text-slate-900 text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#008ecc]"
+                    />
+                    <button
+                      type="submit"
+                      className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0"
+                    >
+                      Save URL
+                    </button>
+                  </div>
+                </form>
               </div>
             </div>
           )}

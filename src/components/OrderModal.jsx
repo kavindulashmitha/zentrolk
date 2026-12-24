@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { groupOrderItemsBySupplier, buildSupplierOrderWhatsAppUrl } from '../utils/whatsapp';
 import EmailVerificationField from './EmailVerificationField';
+import SupplierLogo from './SupplierLogo';
 import confetti from 'canvas-confetti';
 import {
   X,
@@ -344,8 +345,9 @@ export default function OrderModal() {
                       <h5 className="font-semibold text-white truncate max-w-[220px]">
                         {item.title}
                       </h5>
-                      <span className="text-[10px] text-amber-400">
-                        {item.brandName} • Size: {item.size} • Qty: {item.quantity}
+                      <span className="text-[10px] text-amber-400 inline-flex items-center gap-1.5 flex-wrap">
+                        <SupplierLogo supplierId={item.supplierId} brandName={item.brandName} size="xs" />
+                        <span>{item.brandName} • Size: {item.size} • Qty: {item.quantity}</span>
                       </span>
                     </div>
                   </div>
