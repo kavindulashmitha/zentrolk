@@ -84,10 +84,10 @@ export default function App() {
       const query = searchQuery.trim().toLowerCase();
       const matchesSearch =
         query === '' ||
-        product.title.toLowerCase().includes(query) ||
-        product.brandName.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query);
+        (product.title || '').toLowerCase().includes(query) ||
+        (product.brandName || '').toLowerCase().includes(query) ||
+        (product.category || '').toLowerCase().includes(query) ||
+        (product.description || '').toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });
@@ -120,7 +120,7 @@ export default function App() {
             <HeroCarousel />
 
             {/* 2. Section: Grab the best deal on Apparel */}
-            <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6">
+            <section id="deal-products-section" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6">
               <div className="flex items-center justify-between border-b border-slate-200">
                 <div className="pb-2.5 border-b-2 border-[#008ecc]">
                   <h3 className="text-sm sm:text-lg font-bold text-slate-900 font-sans">

@@ -67,6 +67,13 @@ export default function Header() {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setViewingSupplierId(null);
+    if (searchQuery.trim()) {
+      setActiveCategory('all');
+      setTimeout(() => {
+        const el = document.getElementById('deal-products-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
   };
 
   const navCategories = [
@@ -401,11 +408,12 @@ export default function Header() {
               <Search className="w-4 h-4 text-[#008ecc]" />
             </div>
             <input
-              type="text"
+              type="search"
+              enterKeyHint="search"
               placeholder="Search shirts, dresses, Aveensa..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-slate-900 placeholder-slate-400 text-xs px-2.5 py-2 focus:outline-none"
+              className="w-full bg-transparent text-slate-900 placeholder-slate-400 text-sm px-2.5 py-2 focus:outline-none"
             />
             <button
               type="submit"
