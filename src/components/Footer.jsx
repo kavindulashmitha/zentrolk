@@ -13,12 +13,12 @@ export default function Footer() {
           {/* Column 1: Brand & Contact Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white p-1 overflow-hidden shadow-sm flex items-center justify-center">
-                <img src="/assets/zentro-logo.jpg" alt="Zentro.lk" className="w-full h-full object-cover" />
+              <div className="w-10 h-10 rounded-xl bg-white p-0.5 overflow-hidden shadow-sm flex items-center justify-center">
+                <img src="/assets/zentrolanka-logo.jpg" alt="Zentro Lanka.lk" className="w-full h-full object-contain" />
               </div>
               <div>
                 <span className="text-2xl font-black tracking-tight text-white font-sans">
-                  Zentro<span className="text-sky-200">.lk</span>
+                  Zentro Lanka<span className="text-sky-200">.lk</span>
                 </span>
                 <span className="block text-[10px] text-sky-100 uppercase tracking-widest font-semibold">
                   Wear Your Style
@@ -140,7 +140,7 @@ export default function Footer() {
 
         {/* Bottom Copyright matching reference image */}
         <div className="mt-12 pt-6 border-t border-sky-400/30 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200 gap-2 text-center sm:text-left">
-          <p>© 2026 Zentro.lk. All rights reserved.</p>
+          <p>© 2026 ZentroLanka.lk. All rights reserved.</p>
           <p>
             Design by :{' '}
             <a

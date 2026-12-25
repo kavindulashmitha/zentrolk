@@ -159,7 +159,7 @@ export default function AdminPage({ onNavigateToStore }) {
               <ShieldCheck className="w-8 h-8" />
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide">
-              ZENTRO Control Portal
+              Zentro Lanka Control Portal
             </h1>
             <p className="text-xs text-slate-400 mt-1">
               Restricted area for platform administrators only.
@@ -319,7 +319,7 @@ export default function AdminPage({ onNavigateToStore }) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-white text-base">ZENTRO Admin Portal</span>
+              <span className="font-bold text-white text-base">Zentro Lanka Admin Portal</span>
               <span className="text-[10px] bg-amber-500/20 text-amber-300 font-mono px-2 py-0.5 rounded border border-amber-500/30">
                 Super Admin (/admin)
               </span>
@@ -618,7 +618,7 @@ export default function AdminPage({ onNavigateToStore }) {
                 </h4>
                 <p className="text-xs text-slate-400">
                   {supplierTab === 'pending'
-                    ? 'When a new cloth supplier registers on ZENTRO, their registration form will appear here for your verification and approval.'
+                    ? 'When a new cloth supplier registers on ZentroLanka.lk, their registration form will appear here for your verification and approval.'
                     : 'Try resetting the search or filter.'}
                 </p>
               </div>

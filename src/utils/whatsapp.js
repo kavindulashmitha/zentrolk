@@ -16,7 +16,7 @@ export function formatWhatsAppNumber(phone) {
  */
 export function buildOwnerWhatsAppUrl(supData = {}) {
   const message = [
-    'ZENTRO.LK - New Supplier Registration Request',
+    'ZentroLanka.lk - New Supplier Registration Request',
     '',
     `Applicant Name: ${supData.ownerName || '-'}`,
     `Catalog / Brand Name: ${supData.brandName || '-'}`,
@@ -76,7 +76,7 @@ export function buildSupplierOrderWhatsAppUrl(supplierGroup, order) {
   );
 
   const message = [
-    `ZENTRO.LK - New Customer Order (${order.id})`,
+    `ZentroLanka.lk - New Customer Order (${order.id})`,
     `Brand Store: ${supplierGroup.brandName}`,
     '',
     'Ordered Items:',

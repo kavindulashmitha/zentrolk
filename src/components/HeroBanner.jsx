@@ -24,7 +24,7 @@ export default function HeroBanner() {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white font-serif leading-tight">
               Wear Your Style with{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600">
-                ZENTRO.LK
+                ZENTRO LANKA.LK
               </span>
             </h1>
 

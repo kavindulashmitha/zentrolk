@@ -156,7 +156,7 @@ export default function AdminPortalModal() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-white">
-                  ZENTRO Admin Control & Approval Portal
+                  Zentro Lanka Admin Control & Approval Portal
                 </h2>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 font-mono px-2 py-0.5 rounded border border-amber-500/30">
                   Super Admin
@@ -421,7 +421,7 @@ export default function AdminPortalModal() {
                   </h4>
                   <p className="text-xs text-slate-400">
                     {supplierTab === 'pending'
-                      ? 'When a new cloth supplier registers on ZENTRO, their registration form will appear here for your verification and approval.'
+                      ? 'When a new cloth supplier registers on ZentroLanka.lk, their registration form will appear here for your verification and approval.'
                       : 'Try resetting the search or filter.'}
                   </p>
                 </div>
