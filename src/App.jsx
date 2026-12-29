@@ -32,8 +32,18 @@ export default function App() {
     searchQuery,
     setSearchQuery,
     viewingSupplierId,
-    setViewingSupplierId
+    setViewingSupplierId,
+    selectedProduct
   } = useApp();
+
+  // Read optional ?q= search param on initial load (supports Google SearchAction)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) {
+      setSearchQuery(q);
+    }
+  }, [setSearchQuery]);
 
   // URL route handling for /admin
   const [currentRoute, setCurrentRoute] = useState(() => {
@@ -63,6 +73,36 @@ export default function App() {
       window.removeEventListener('hashchange', handleLocationChange);
     };
   }, []);
+
+  // Keep page title and robots meta synced with active view for SEO
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (currentRoute === '/admin') {
+      document.title = 'Admin Portal | Zentro Lanka.lk';
+      if (robotsMeta) robotsMeta.setAttribute('content', 'noindex, nofollow');
+      return;
+    }
+
+    if (robotsMeta) {
+      robotsMeta.setAttribute(
+        'content',
+        'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+
+    if (selectedProduct?.title) {
+      document.title = `${selectedProduct.title} | Zentro Lanka.lk`;
+    } else if (viewingSupplierId) {
+      const sup = suppliers.find((s) => s.id === viewingSupplierId);
+      document.title = sup?.brandName
+        ? `${sup.brandName} Official Store | Zentro Lanka.lk`
+        : 'Brand Store | Zentro Lanka.lk';
+    } else if (activeCategory !== 'all') {
+      document.title = `${activeCategory} Fashion | Zentro Lanka.lk`;
+    } else {
+      document.title = 'Zentro Lanka.lk | Wear Your Style - Fashion & Apparel Marketplace Sri Lanka';
+    }
+  }, [currentRoute, selectedProduct, viewingSupplierId, suppliers, activeCategory]);
 
   const navigateToStore = () => {
     window.history.pushState({}, '', '/');
@@ -116,6 +156,9 @@ export default function App() {
         ) : (
           /* Main MegaMart-style Storefront matching user reference image */
           <div className="space-y-4 sm:space-y-6">
+            <h1 className="sr-only">
+              Zentro Lanka.lk (zentrolanka.lk) — Sri Lanka&apos;s Multi-Vendor Fashion &amp; Apparel Marketplace
+            </h1>
             {/* 1. Hero Carousel Banner (SMART WEARABLE UP TO 80% OFF) */}
             <HeroCarousel />
 

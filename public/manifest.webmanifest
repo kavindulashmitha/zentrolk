@@ -1,0 +1,16 @@
+{
+  "name": "Zentro Lanka.lk — Wear Your Style",
+  "short_name": "Zentro Lanka",
+  "description": "Sri Lanka's multi-vendor clothing and apparel marketplace with Island-wide Cash on Delivery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#008ecc",
+  "icons": [
+    {
+      "src": "/assets/zentrolanka-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
